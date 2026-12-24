@@ -1,4 +1,3 @@
-
 import hashlib
 import io
 import os
@@ -27,7 +26,7 @@ EXAMPLE_FILES = {
     "Common Rust": "common_rust.jpeg",
     "Corn Leaf Blight": "corn_leaf_blight.jpg",
     "Gray Leaf Spot": "gray_leaf_spot.jpg",
-    "Healthy": "healthy.jpg",
+    "Healthy": "healthy.JPG",
     "Insects damage": "insects_damage.jpg",
 }
 
@@ -77,7 +76,7 @@ st.markdown(
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
     html, body, .stApp, h1, h2, h3, h4, p, label, button, li { font-family: 'Figtree', sans-serif; }
-    .block-container {padding-top: 3.5rem; }
+    .block-container { padding-top: 2.2rem; }
     html { scroll-behavior: smooth; }
     .nav {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
@@ -85,7 +84,8 @@ st.markdown(
       background: linear-gradient(90deg, #FFFFFF 0%, #F4F8F5 65%, #FFF9EB 100%);
     }
     .nav b { font-size: 1.15rem; color: #1F6B45; }
-    .nav a { color: #17211B; text-decoration: none; margin-left: 22px; font-weight: 500; }
+    .nav .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+    .nav a { color: #17211B; text-decoration: none; margin-left: 0; font-weight: 500; white-space: nowrap; }
     .nav a:hover { color: #1F6B45; text-decoration: underline; }
     .hero {
       display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; align-items: center;
@@ -117,7 +117,44 @@ st.markdown(
       color: #D5E5DC;
     }
     .sample-caption { font-size: 0.82rem; font-weight: 600; color: #17211B; margin: 4px 0 6px; }
-    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; padding: 2rem 1.4rem; } }
+
+    /* Menu hamburger: tersembunyi di laptop/desktop */
+    .mobile-menu { display: none; }
+
+    /* Responsive untuk layar mobile & tablet */
+    @media (max-width: 800px) {
+      .block-container { padding-top: 3.5rem; padding-left: 0.9rem; padding-right: 0.9rem; }
+      .nav { display: none; }
+      .mobile-menu {
+        display: block; border: 1px solid #DDE5E0; border-radius: 12px;
+        background: linear-gradient(90deg, #FFFFFF 0%, #F4F8F5 65%, #FFF9EB 100%);
+      }
+      .mobile-menu summary {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 10px 16px; min-height: 48px; cursor: pointer; list-style: none;
+      }
+      .mobile-menu summary::-webkit-details-marker { display: none; }
+      .mobile-menu summary b { font-size: 1.12rem; color: #1F6B45; }
+      .mobile-menu summary span { font-size: 1.5rem; line-height: 1; color: #17211B; }
+      .mobile-drawer { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 12px; }
+      .mobile-drawer a {
+        padding: 10px 14px; border-radius: 8px; text-decoration: none;
+        color: #17211B !important; background: #F3F6F4; font-weight: 600;
+      }
+      .hero { grid-template-columns: 1fr; padding: 1.8rem 1.25rem; gap: 1.4rem; border-radius: 16px; }
+      .hero .judul { font-size: 1.7rem; }
+      .hero p { font-size: 0.95rem; margin-bottom: 1.1rem; }
+      a.cta { display: block; text-align: center; padding: 0.78rem 1.2rem; }
+      .panel { padding: 1rem 1.1rem; }
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .box { padding: 1.1rem; }
+      h2 { padding-top: 2rem !important; font-size: 1.35rem !important; }
+      .stat { font-size: 1.75rem; }
+      .foot { margin-top: 2.2rem; padding: 1.25rem; font-size: 0.9rem; }
+      .stButton > button { min-height: 44px; font-size: 0.92rem; }
+      [data-testid="stRadio"] > div { flex-wrap: wrap; gap: 6px; }
+    }
+
     .stButton > button { border-radius: 8px; font-weight: 600; }
     [data-testid="stImage"] img { border-radius: 8px; aspect-ratio: 3 / 2; object-fit: cover; }
     </style>
@@ -296,13 +333,19 @@ panel_rows = "".join(
     for n in CLASSES
 )
 
-st.markdown(
-    '<div class="nav"><b>CornVision</b><div>'
+nav_links = (
     '<a href="#tentang" target="_self">Tentang</a>'
     '<a href="#kondisi" target="_self">Kondisi daun</a>'
     '<a href="#cara-kerja" target="_self">Cara kerja</a>'
     '<a href="#uji-coba" target="_self">Uji coba</a>'
-    '<a href="#performa" target="_self">Performa</a></div></div>'
+    '<a href="#performa" target="_self">Performa</a>'
+)
+
+# Menu mobile (☰) dan menu desktop; CSS menentukan mana yang tampil
+st.markdown(
+    '<details class="mobile-menu"><summary><b>CornVision</b><span>☰</span></summary>'
+    f'<div class="mobile-drawer">{nav_links}</div></details>'
+    f'<div class="nav"><b>CornVision</b><div class="nav-links">{nav_links}</div></div>'
     '<div class="hero"><div><div class="judul">Kenali masalah daun jagung dari sebuah foto</div>'
     '<p>CornVision membantu memperkirakan apakah daun jagung sehat, terkena penyakit, '
     'atau rusak oleh serangga, lengkap dengan saran penanganan.</p>'
